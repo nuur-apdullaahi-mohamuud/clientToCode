@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Client Side Web App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-900 to-gray-800 min-h-screen text-white flex flex-col">
+
+<!-- NAVBAR -->
+<nav class="bg-black/60 p-4 flex justify-center gap-8 text-lg sticky top-0 z-10">
+  <button onclick="showPage('home')" class="hover:text-red-400">Home</button>
+  <button onclick="showPage('about')" class="hover:text-red-400">About</button>
+  <button onclick="showPage('register')" class="hover:text-red-400">App</button>
+  <button onclick="showPage('contact')" class="hover:text-red-400">Contact</button>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="p-10 text-center">
+  <h1 class="text-4xl font-bold mb-6 text-blue-400">Welcome 👋</h1>
+  <div class="max-w-4xl mx-auto text-gray-300 space-y-4 leading-relaxed">
+    <p>Welcome to our modern educational platform designed to help students understand Client Side Web Applications in a simple and practical way. This website focuses on learning by doing, using real-world examples and interactive forms.</p>
+    <p>You will explore how JavaScript works inside the browser, how forms are validated, and how the DOM is manipulated to create dynamic and responsive user experiences without using any server.</p>
+    <p>Our goal is to give learners strong fundamentals in programming and technology, starting from the basics and gradually moving toward more advanced concepts in web development and digital skills.</p>
+    <p>Whether you are interested in Python programming, mastering JavaScript, or improving your English communication skills, this platform provides clear lessons and practical tools to support your learning journey.</p>
+  </div>
+
+  <!-- IMAGES -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10 max-w-5xl mx-auto">
+    <div class="bg-black/40 p-4 rounded-xl">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg" class="mx-auto h-40 object-contain mb-3">
+      <h3 class="text-xl font-semibold text-yellow-400">Python</h3>
+      <p class="text-sm text-gray-300">Learn Python for problem solving, automation, and building strong programming foundations.</p>
+    </div>
+    <div class="bg-black/40 p-4 rounded-xl">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png" class="mx-auto h-40 object-contain mb-3">
+      <h3 class="text-xl font-semibold text-yellow-300">JavaScript</h3>
+      <p class="text-sm text-gray-300">Master JavaScript to create interactive websites, validate forms, and control the browser using the DOM.</p>
+    </div>
+    <div class="bg-black/40 p-4 rounded-xl">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/ae/Flag_of_the_United_Kingdom.svg" class="mx-auto h-40 object-contain mb-3">
+      <h3 class="text-xl font-semibold text-blue-400">English</h3>
+      <p class="text-sm text-gray-300">Improve your English reading, writing, and communication skills to succeed in technology and global opportunities.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="hidden p-10 text-center">
+  <h2 class="text-3xl font-bold mb-6 text-red-400">About This Website</h2>
+  <div class="max-w-4xl mx-auto text-gray-300 space-y-5 leading-relaxed">
+    <p>This website, titled <span class="text-white font-semibold">Client Side Web Application</span>, was created as an educational platform to help students understand how modern websites work inside the browser using only front-end technologies.</p>
+    <p>Throughout this platform, learners will study how HTML structures web pages, how Tailwind CSS designs beautiful layouts, and how JavaScript adds logic, interaction, and dynamic behavior to websites without relying on any server-side code.</p>
+    <p>Special attention is given to form handling, data validation, DOM manipulation, counters, and navigation systems so that students gain the skills needed to build complete and functional client-side applications from scratch.</p>
+    <p>The courses highlighted in this website include programming languages such as Python and JavaScript, as well as English communication skills essential for success in technology careers and global learning environments.</p>
+    <p>Our mission is to empower students with confidence, technical ability, and problem-solving skills by providing clear explanations, interactive practice, and hands-on projects that prepare them for future studies, jobs, and digital opportunities.</p>
+  </div>
+
+  <!-- NETWORK & ENGLISH BOXES -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10 max-w-5xl mx-auto">
+    <div class="bg-blue-900/70 p-6 rounded-xl shadow-lg text-left">
+      <h3 class="text-xl font-bold mb-3 text-blue-400">Networking</h3>
+      <p class="text-gray-300">Networking is an essential skill for IT professionals. It involves connecting computers and devices to share resources, access the internet, and communicate securely within local and global environments.</p>
+    </div>
+    <div class="bg-green-900/70 p-6 rounded-xl shadow-lg text-left">
+      <h3 class="text-xl font-bold mb-3 text-green-400">English Translation</h3>
+      <p class="text-gray-300">English translation is important for learners to understand technical content and communicate effectively in global environments.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section id="register" class="hidden p-10 flex justify-center">
+  <div class="w-full max-w-4xl">
+    <div class="flex justify-center gap-4 mb-8">
+      <div class="bg-black px-4 py-3 rounded-lg text-center w-36">
+        <p class="text-sm">Total Clients</p>
+        <h2 class="text-xl font-bold">200</h2>
+      </div>
+      <div class="bg-red-600 px-4 py-3 rounded-lg text-center w-36">
+        <p class="text-sm">Registered</p>
+        <h2 id="registeredSeats" class="text-xl font-bold">0</h2>
+      </div>
+      <div class="bg-blue-600 px-4 py-3 rounded-lg text-center w-36">
+        <p class="text-sm">Remaining</p>
+        <h2 id="remainingSeats" class="text-xl font-bold">200</h2>
+      </div>
+    </div>
+
+    <div class="bg-white text-black p-6 rounded-xl shadow-xl max-w-md mx-auto">
+      <h3 class="text-2xl font-bold text-center mb-4">Student Registration</h3>
+      <form id="userForm" class="space-y-3">
+        <input id="fullname" type="text" placeholder="Full Name" class="w-full p-2 border rounded">
+        <input id="age" type="number" placeholder="Age" class="w-full p-2 border rounded">
+        <input id="email" type="email" placeholder="Email" class="w-full p-2 border rounded">
+        <input id="password" type="password" placeholder="Password" class="w-full p-2 border rounded">
+        <select id="course" class="w-full p-2 border rounded">
+          <option value="">Select Course</option>
+          <option>JavaScript</option>
+          <option>Networking</option>
+          <option>English</option>
+        </select>
+        <button class="w-full bg-black text-white py-2 rounded hover:bg-gray-800">Submit</button>
+      </form>
+      <p id="error" class="text-red-600 mt-3"></p>
+      <div id="content" class="hidden mt-6 bg-gray-100 p-4 rounded">
+        <h4 class="font-bold mb-2">Content for Clients</h4>
+        <div id="output" class="text-sm space-y-2"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="hidden p-10 flex justify-center">
+  <div class="w-full max-w-md">
+    <h3 class="text-2xl font-bold text-center mb-4 text-green-400">Contact Us</h3>
+    <p class="text-gray-300 text-center mb-4">If you have any questions, please leave us a comment.</p>
+    <form id="contactForm" class="space-y-3 bg-white text-black p-6 rounded-xl shadow-xl">
+      <input id="contactName" type="text" placeholder="Full Name" class="w-full p-2 border rounded">
+      <input id="contactEmail" type="email" placeholder="Email" class="w-full p-2 border rounded">
+      <textarea id="contactComments" placeholder="Comments" class="w-full p-2 border rounded"></textarea>
+      <button class="w-full bg-black text-white py-2 rounded hover:bg-gray-800">Submit</button>
+      <p id="contactError" class="text-red-600 mt-2"></p>
+      <div id="contactOutput" class="hidden mt-4 text-sm"></div>
+    </form>
+  </div>
+</section>
+
+<footer class="bg-black/70 text-center p-4 mt-auto text-sm">
+  © 2026 Client Side Web Application
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
